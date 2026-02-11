@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Student Management System</title>
+    <!-- Link to Custom CSS -->
+    <link rel="stylesheet" href="dashboard.css">
+    <!-- Boxicons for Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Cinzel:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+    <!-- Chart.js for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-header">
+                <i class='bx bxs-graduation'></i>
+                <span>EduAdmin</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard"><a href="#"><i class='bx bxs-dashboard'></i> <span>Dashboard</span></a></li>
+                <li data-target="students"><a href="#"><i class='bx bxs-user-detail'></i> <span>Students</span></a></li>
+                <li data-target="teachers"><a href="#"><i class='bx bxs-user-rectangle'></i> <span>Teachers</span></a></li>
+                <li data-target="classes"><a href="#"><i class='bx bxs-book-alt'></i> <span>Classes</span></a></li>
+                <li data-target="library"><a href="#"><i class='bx bxs-book-reader'></i> <span>Library</span></a></li>
+                <li data-target="attendance"><a href="#"><i class='bx bxs-calendar-check'></i> <span>Attendance</span></a></li>
+                <li data-target="exams"><a href="#"><i class='bx bxs-edit'></i> <span>Exams</span></a></li>
+                <li data-target="fees"><a href="#"><i class='bx bxs-wallet'></i> <span>Fees</span></a></li>
+                <li data-target="reports"><a href="#"><i class='bx bxs-report'></i> <span>Reports</span></a></li>
+                <li data-target="settings"><a href="#"><i class='bx bxs-cog'></i> <span>Settings</span></a></li>
+            </ul>
+
+            <div class="logout-section">
+                <a href="login.html"><i class='bx bx-log-out'></i> <span>Logout</span></a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="glass-header">
+                <div class="header-left">
+                    <i class='bx bx-menu' id="sidebarToggle"></i>
+                    <div class="search-box">
+                        <i class='bx bx-search'></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="house-toggles">
+                        <div class="icon-btn" id="minecraftToggle" title="Minecraft Theme"><i class='bx bxs-cube-alt'></i></div>
+                        <div class="house-btn sorting-hat" id="sortingHatBtn" title="Sorting Hat: Random House">?</div>
+                        <div class="house-btn gryffindor" data-house="gryffindor" title="Gryffindor"></div>
+                        <div class="house-btn slytherin" data-house="slytherin" title="Slytherin"></div>
+                        <div class="house-btn ravenclaw" data-house="ravenclaw" title="Ravenclaw"></div>
+                        <div class="house-btn hufflepuff" data-house="hufflepuff" title="Hufflepuff"></div>
+                    </div>
+                    <div class="icon-btn" id="themeToggle" title="Toggle Theme"><i class='bx bx-moon'></i></div>
+                    <div class="icon-btn"><i class='bx bx-bell'></i><span class="badge">3</span></div>
+                    <div class="icon-btn"><i class='bx bx-message-rounded-dots'></i></div>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=4f46e5&color=fff" alt="User">
+                        <span>Admin User</span>
+                        <i class='bx bx-chevron-down'></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="content-wrapper">
+                
+                <!-- VIEW: Dashboard -->
+                <div id="view-dashboard" class="view-section active">
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon student"><i class='bx bxs-user'></i></div>
+                            <div class="stat-info">
+                                <h3>Total Students</h3>
+                                <p id="totalStudentsCount">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon teacher"><i class='bx bxs-user-badge'></i></div>
+                            <div class="stat-info">
+                                <h3>Total Teachers</h3>
+                                <p>12</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon attendance"><i class='bx bxs-calendar'></i></div>
+                            <div class="stat-info">
+                                <h3>Attendance</h3>
+                                <p>95%</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon fees"><i class='bx bxs-dollar-circle'></i></div>
+                            <div class="stat-info">
+                                <h3>Fees Collected</h3>
+                                <p>$125,000</p>
+                            </div>
+                        </div>
+                        <!-- Brewing Stand Card -->
+                        <div class="stat-card glass-card" onclick="openBrewingModal()" style="cursor: pointer;">
+                            <div class="stat-icon" style="background: #a855f7;"><i class='bx bxs-flask'></i></div>
+                            <div class="stat-info">
+                                <h3>Brewing Stand</h3>
+                                <p>Brew</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Placeholder -->
+                    <div class="charts-grid">
+                        <div class="chart-card glass-card">
+                            <h3>Attendance Overview</h3>
+                            <div class="chart-container" style="position: relative; height:200px; width:100%">
+                                <canvas id="attendanceChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card glass-card">
+                            <h3>Performance Analytics</h3>
+                            <div class="chart-container" style="position: relative; height:200px; width:100%">
+                                <canvas id="performanceChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Students Table -->
+                    <div class="table-section glass-card">
+                        <div class="table-header">
+                            <h3>Recent Students</h3>
+                            <button class="btn-view-all" onclick="switchView('students')">View All</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>ID</th>
+                                        <th>Class</th>
+                                        <th>Section</th>
+                                        <th>Attendance</th>
+                                        <th>Fees Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="studentTableBody">
+                                    <!-- Data populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW: Students -->
+                <div id="view-students" class="view-section" style="display: none;">
+                    <div class="glass-card">
+                        <div class="table-header">
+                            <h3>All Students Management</h3>
+                            <button class="btn-view-all" onclick="openStudentModal()">+ Add New Student</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table id="allStudentsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>ID</th>
+                                        <th>Class</th>
+                                        <th>Section</th>
+                                        <th>Attendance</th>
+                                        <th>Fees</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="allStudentsTableBody">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW: Teachers -->
+                <div id="view-teachers" class="view-section" style="display: none;">
+                    <div class="glass-card">
+                        <div class="table-header">
+                            <h3>Teachers Directory</h3>
+                            <button class="btn-view-all">Add Teacher</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Subject</th>
+                                        <th>Class Teacher</th>
+                                        <th>Phone</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>John Doe</td>
+                                        <td>Mathematics</td>
+                                        <td>10-A</td>
+                                        <td>+1 234 567 890</td>
+                                        <td><i class='bx bx-edit-alt action-btn'></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Jane Smith</td>
+                                        <td>Science</td>
+                                        <td>10-B</td>
+                                        <td>+1 987 654 321</td>
+                                        <td><i class='bx bx-edit-alt action-btn'></i></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW: Classes -->
+                <div id="view-classes" class="view-section" style="display: none;">
+                    <div class="glass-card">
+                        <div class="table-header">
+                            <h3>Class Management</h3>
+                            <button class="btn-view-all">Add New Class</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Class Name</th>
+                                        <th>Section</th>
+                                        <th>Class Teacher</th>
+                                        <th>Student Count</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Class 10</td>
+                                        <td>A</td>
+                                        <td>John Doe</td>
+                                        <td>32</td>
+                                        <td><i class='bx bx-edit-alt action-btn'></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Class 10</td>
+                                        <td>B</td>
+                                        <td>Jane Smith</td>
+                                        <td>28</td>
+                                        <td><i class='bx bx-edit-alt action-btn'></i></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW: Library -->
+                <div id="view-library" class="view-section" style="display: none;">
+                    <div class="glass-card">
+                        <div class="table-header">
+                            <h3>Digital Library</h3>
+                            <div class="search-box" style="display:flex;">
+                                <i class='bx bx-search'></i>
+                                <input type="text" placeholder="Search books...">
+                            </div>
+                        </div>
+                        <div class="library-grid">
+                            <!-- Book 1 -->
+                            <div class="book-3d">
+                                <div class="book-cover" style="background: #4f46e5;">
+                                    <i class='bx bxs-flask' style="font-size: 3rem; margin-bottom: 10px;"></i>
+                                    <h4>Chemistry</h4>
+                                </div>
+                                <div class="book-inside">
+                                    <h5>Molecular Structures</h5>
+                                    <p>Chapter 4: Bonding</p>
+                                    <button class="btn-view-all" style="padding: 5px 10px; font-size: 0.7rem; margin-top: 10px;">Read</button>
+                                </div>
+                            </div>
+                            <!-- Book 2 -->
+                            <div class="book-3d">
+                                <div class="book-cover" style="background: #059669;">
+                                    <i class='bx bxs-calculator' style="font-size: 3rem; margin-bottom: 10px;"></i>
+                                    <h4>Calculus</h4>
+                                </div>
+                                <div class="book-inside">
+                                    <h5>Derivatives</h5>
+                                    <p>Unit 2: Limits</p>
+                                    <button class="btn-view-all" style="padding: 5px 10px; font-size: 0.7rem; margin-top: 10px;">Read</button>
+                                </div>
+                            </div>
+                            <!-- Book 3 -->
+                            <div class="book-3d">
+                                <div class="book-cover" style="background: #d97706;">
+                                    <i class='bx bxs-book-content' style="font-size: 3rem; margin-bottom: 10px;"></i>
+                                    <h4>History</h4>
+                                </div>
+                                <div class="book-inside">
+                                    <h5>World War II</h5>
+                                    <p>The European Front</p>
+                                    <button class="btn-view-all" style="padding: 5px 10px; font-size: 0.7rem; margin-top: 10px;">Read</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW: Attendance -->
+                <div id="view-attendance" class="view-section" style="display: none;">
+                    <div class="glass-card">
+                        <h3>Daily Attendance</h3>
+                        <div style="margin: 1rem 0; display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <input type="date" class="modal-input" style="width: auto;">
+                            <select class="modal-input" style="width: auto;">
+                                <option>Select Class</option>
+                                <option>10-A</option>
+                                <option>10-B</option>
+                            </select>
+                            <button class="btn-view-all">Load Students</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student ID</th>
+                                        <th>Name</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>STU001</td>
+                                        <td>Alice Johnson</td>
+                                        <td>
+                                            <select style="padding: 5px; border-radius: 5px; border: 1px solid #ccc;">
+                                                <option>Present</option>
+                                                <option>Absent</option>
+                                                <option>Late</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>STU002</td>
+                                        <td>Bob Smith</td>
+                                        <td>
+                                            <select style="padding: 5px; border-radius: 5px; border: 1px solid #ccc;">
+                                                <option>Present</option>
+                                                <option>Absent</option>
+                                                <option>Late</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW: Exams -->
+                <div id="view-exams" class="view-section" style="display: none;">
+                    <div class="glass-card">
+                        <div class="table-header">
+                            <h3>Exam Schedule</h3>
+                            <button class="btn-view-all">Schedule Exam</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Subject</th>
+                                        <th>Class</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Room</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Mathematics</td>
+                                        <td>10-A</td>
+                                        <td>2023-12-15</td>
+                                        <td>09:00 AM</td>
+                                        <td>Room 101</td>
+                                        <td><i class='bx bx-edit-alt action-btn'></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Science</td>
+                                        <td>10-B</td>
+                                        <td>2023-12-16</td>
+                                        <td>10:00 AM</td>
+                                        <td>Lab 2</td>
+                                        <td><i class='bx bx-edit-alt action-btn'></i></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW: Fees -->
+                <div id="view-fees" class="view-section" style="display: none;">
+                    <div class="glass-card">
+                        <div class="table-header">
+                            <h3>Fee Collection</h3>
+                            <button class="btn-view-all" onclick="openPaymentModal()">Record Payment</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Transaction ID</th>
+                                        <th>Student</th>
+                                        <th>Amount</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>TXN12345</td>
+                                        <td>Alice Johnson</td>
+                                        <td>$500</td>
+                                        <td>2023-11-01</td>
+                                        <td><span class="status paid">Paid</span></td>
+                                        <td><i class='bx bx-download action-btn'></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td>TXN12346</td>
+                                        <td>Bob Smith</td>
+                                        <td>$500</td>
+                                        <td>2023-11-02</td>
+                                        <td><span class="status pending">Pending</span></td>
+                                        <td><i class='bx bx-bell action-btn'></i></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW: Reports -->
+                <div id="view-reports" class="view-section" style="display: none;">
+                    <div class="glass-card">
+                        <h3>System Reports</h3>
+                        <div class="stats-grid" style="margin-top: 1rem;">
+                            <div class="stat-card glass-card" style="cursor: pointer;">
+                                <div class="stat-icon" style="background: #6366f1;"><i class='bx bxs-file-pdf'></i></div>
+                                <div class="stat-info">
+                                    <h3>Attendance Report</h3>
+                                    <p>Download</p>
+                                </div>
+                            </div>
+                            <div class="stat-card glass-card" style="cursor: pointer;">
+                                <div class="stat-icon" style="background: #8b5cf6;"><i class='bx bxs-file-pdf'></i></div>
+                                <div class="stat-info">
+                                    <h3>Grades Report</h3>
+                                    <p>Download</p>
+                                </div>
+                            </div>
+                            <div class="stat-card glass-card" style="cursor: pointer;">
+                                <div class="stat-icon" style="background: #ec4899;"><i class='bx bxs-file-pdf'></i></div>
+                                <div class="stat-info">
+                                    <h3>Financial Report</h3>
+                                    <p>Download</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW: Settings -->
+                <div id="view-settings" class="view-section" style="display: none;">
+                    <div class="glass-card" style="max-width: 600px; margin: 0 auto;">
+                        <h3>System Settings</h3>
+                        <form style="display: grid; gap: 1rem; margin-top: 1rem;">
+                            <div class="input-group">
+                                <label>School Name</label>
+                                <input type="text" value="EduAdmin High School" style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;">
+                            </div>
+                            <div class="input-group">
+                                <label>Theme Color</label>
+                                <select style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;">
+                                    <option>Indigo (Default)</option>
+                                    <option>Blue</option>
+                                    <option>Dark</option>
+                                </select>
+                            </div>
+                            <button type="button" class="btn-view-all">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Student Modal -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close-modal" onclick="closeStudentModal()">&times;</span>
+            <h2 id="modalTitle">Add Student</h2>
+            <form id="modalStudentForm">
+                <input type="hidden" id="editIndex">
+                <input type="text" id="m_name" placeholder="Full Name" required class="modal-input">
+                <input type="text" id="m_id" placeholder="Student ID" required class="modal-input">
+                <input type="text" id="m_class" placeholder="Class" required class="modal-input">
+                <input type="text" id="m_section" placeholder="Section" required class="modal-input">
+                <select id="m_fees" class="modal-input"><option value="Paid">Paid</option><option value="Pending">Pending</option></select>
+                <button type="submit" class="btn-view-all" style="width: 100%; margin-top: 10px;">Save Student</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close-modal" onclick="closePaymentModal()">&times;</span>
+            <h2>Record Payment</h2>
+            <form id="paymentForm">
+                <input type="text" id="pay_student" placeholder="Student Name/ID" required class="modal-input">
+                <input type="number" id="pay_amount" placeholder="Amount ($)" required class="modal-input">
+                <input type="date" id="pay_date" required class="modal-input">
+                <select id="pay_status" class="modal-input"><option value="Paid">Paid</option><option value="Pending">Pending</option></select>
+                <button type="submit" class="btn-view-all" style="width: 100%; margin-top: 10px;">Save Payment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Brewing Modal -->
+    <div id="brewingModal" class="modal">
+        <div class="modal-content glass-card brewing-interface">
+            <span class="close-modal" onclick="closeBrewingModal()">&times;</span>
+            <h2>Brewing Stand</h2>
+            <div class="brewing-layout">
+                <div class="ingredient-slot" id="ingredientSlot"></div>
+                <div class="brewing-pipes"></div>
+                <div class="potion-slots">
+                    <div class="potion-slot"><i class='bx bxs-flask'></i></div>
+                    <div class="potion-slot"><i class='bx bxs-flask'></i></div>
+                    <div class="potion-slot"><i class='bx bxs-flask'></i></div>
+                </div>
+            </div>
+            <div class="inventory-grid">
+                <h3>Select Ingredient</h3>
+                <div class="inventory-items">
+                    <div class="inv-item" onclick="selectIngredient('sugar')" title="Sugar (Speed)"><i class='bx bxs-cube'></i></div>
+                    <div class="inv-item" onclick="selectIngredient('golden_carrot')" title="Golden Carrot (Night Vision)"><i class='bx bxs-carrot'></i></div>
+                    <div class="inv-item" onclick="selectIngredient('pufferfish')" title="Pufferfish (Nausea)"><i class='bx bxs-fish'></i></div>
+                    <div class="inv-item" onclick="selectIngredient('ink_sac')" title="Ink Sac (Blindness)"><i class='bx bxs-droplet'></i></div>
+                </div>
+            </div>
+            <button class="btn-view-all" onclick="brewPotion()" style="width: 100%; margin-top: 15px;">Brew Potion</button>
+            <div id="brew-progress-bar"><div class="fill"></div></div>
+        </div>
+    </div>
+
+    <!-- Link to JavaScript -->
+    <script src="dashboard.js"></script>
+</body>
+</html>

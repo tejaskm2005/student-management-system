@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Student Management System</title>
+    <!-- Link to Custom CSS -->
+    <link rel="stylesheet" href="login.css">
+    <!-- Boxicons for Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Cinzel:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <div class="container">
+        <!-- House Toggles -->
+        <div class="house-toggles-container">
+            <div class="icon-btn" id="minecraftToggle" title="Minecraft Theme" style="margin-right: 10px;"><i class='bx bxs-cube-alt'></i></div>
+            <div class="house-btn sorting-hat" id="sortingHatBtn" title="Sorting Hat">?</div>
+            <div class="house-btn gryffindor" data-house="gryffindor" title="Gryffindor"></div>
+            <div class="house-btn slytherin" data-house="slytherin" title="Slytherin"></div>
+            <div class="house-btn ravenclaw" data-house="ravenclaw" title="Ravenclaw"></div>
+            <div class="house-btn hufflepuff" data-house="hufflepuff" title="Hufflepuff"></div>
+        </div>
+        <!-- Theme Toggle (Absolute Position) -->
+        <div class="theme-toggle-btn" id="themeToggle">
+            <i class='bx bx-moon'></i>
+        </div>
+        <!-- Left Side: Illustration/Background -->
+        <div class="left-panel">
+            <div class="content-overlay">
+                <h1>Welcome Back!</h1>
+                <p>Empowering education through efficient management.</p>
+            </div>
+        </div>
+
+        <!-- Right Side: Login Form -->
+        <div class="right-panel">
+            <div class="glass-card">
+                <div class="logo-header">
+                    <i class='bx bxs-graduation'></i>
+                    <span>EduAdmin</span>
+                </div>
+                <h2>Student Management System</h2>
+                <p class="subtitle">Enter your credentials to access the dashboard.</p>
+
+                <form id="loginForm">
+                    <div class="input-group">
+                        <i class='bx bx-envelope'></i>
+                        <input type="email" id="email" placeholder="Email Address" required>
+                    </div>
+
+                    <div class="input-group">
+                        <i class='bx bx-lock-alt'></i>
+                        <input type="password" id="password" placeholder="Password" required>
+                        <i class='bx bx-hide' id="togglePassword"></i>
+                    </div>
+
+                    <div class="form-actions">
+                        <label class="remember-me">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-login">Login</button>
+
+                    <div class="register-link">
+                        <p>Don't have an account? <a href="#">Register</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to JavaScript -->
+    <script src="login.js"></script>
+</body>
+</html>

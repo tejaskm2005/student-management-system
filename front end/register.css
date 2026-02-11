@@ -1,0 +1,451 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Cinzel:wght@400;700&family=VT323&display=swap');
+
+:root {
+    /* Light Theme */
+    --primary-color: #0ea5e9;
+    --primary-hover: #0284c7;
+    --text-dark: #1e293b;
+    --text-light: #64748b;
+    --white: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    --bg-gradient: radial-gradient(circle at 50% 50%, #e0f2fe 0%, #f0f9ff 100%);
+}
+
+body.dark-mode {
+    /* Dark Theme */
+    --primary-color: #38bdf8;
+    --primary-hover: #7dd3fc;
+    --text-dark: #f1f5f9;
+    --text-light: #94a3b8;
+    --white: #0f172a;
+    --glass-bg: rgba(15, 23, 42, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+    --bg-gradient: radial-gradient(circle at 50% 50%, #0c4a6e 0%, #020617 100%);
+}
+
+/* --- Hogwarts Houses Themes --- */
+
+body.theme-gryffindor {
+    --primary-color: #740001;
+    --primary-hover: #ae0001;
+    --text-dark: #2e2018;
+    --text-light: #d3a625;
+    --white: #f8f5e6;
+    --glass-bg: rgba(40, 0, 0, 0.85);
+    --glass-border: rgba(211, 166, 37, 0.6);
+    --glass-shadow: 0 8px 32px 0 rgba(44, 0, 1, 0.3);
+    --bg-gradient: radial-gradient(circle at 50% 50%, #2c1810 0%, #000000 100%);
+    --glow-color: #d3a625;
+    font-family: 'Cinzel', serif;
+}
+
+body.theme-slytherin {
+    --primary-color: #1a472a;
+    --primary-hover: #2a623d;
+    --text-dark: #1a1a1a;
+    --text-light: #a3a3a3;
+    --white: #e0e0e0;
+    --glass-bg: rgba(10, 30, 20, 0.85);
+    --glass-border: rgba(170, 170, 170, 0.6);
+    --glass-shadow: 0 8px 32px 0 rgba(26, 71, 42, 0.3);
+    --bg-gradient: radial-gradient(circle at 50% 50%, #0d2615 0%, #000000 100%);
+    --glow-color: #2ecc71;
+    font-family: 'Cinzel', serif;
+}
+
+body.theme-ravenclaw {
+    --primary-color: #0e1a40;
+    --primary-hover: #222f5b;
+    --text-dark: #0a0a0a;
+    --text-light: #946b2d;
+    --white: #eef2f6;
+    --glass-bg: rgba(10, 20, 50, 0.85);
+    --glass-border: rgba(148, 107, 45, 0.6);
+    --glass-shadow: 0 8px 32px 0 rgba(14, 26, 64, 0.3);
+    --bg-gradient: radial-gradient(circle at 50% 50%, #050a19 0%, #000000 100%);
+    --glow-color: #00bfff;
+    font-family: 'Cinzel', serif;
+}
+
+body.theme-hufflepuff {
+    --primary-color: #ecb939;
+    --primary-hover: #f0c75e;
+    --text-dark: #2e2018;
+    --text-light: #5c4a08;
+    --white: #fffef0;
+    --glass-bg: rgba(255, 250, 220, 0.9);
+    --glass-border: rgba(55, 46, 41, 0.6);
+    --glass-shadow: 0 8px 32px 0 rgba(236, 185, 57, 0.2);
+    --bg-gradient: radial-gradient(circle at 50% 50%, #423408 0%, #000000 100%);
+    --glow-color: #ffd700;
+    font-family: 'Cinzel', serif;
+}
+
+/* --- Minecraft Theme --- */
+body.minecraft-theme {
+    --primary-color: #3C8527;
+    --primary-hover: #2A641B;
+    --text-dark: #ffffff;
+    --text-light: #dcdcdc;
+    --white: #3a3a3a;
+    --glass-bg: rgba(0, 0, 0, 0.6);
+    --glass-border: #000000;
+    --glass-shadow: 4px 4px 0px #000000;
+    --bg-gradient: linear-gradient(to bottom, #87CEEB 0%, #87CEEB 60%, #59bc35 60%, #59bc35 63%, #5d4037 63%, #3e2723 95%, #000000 100%);
+    font-family: 'VT323', monospace;
+}
+
+body[class*="theme-"] * {
+    font-family: 'Cinzel', serif;
+}
+
+/* Apply Minecraft font */
+body.minecraft-theme * {
+    font-family: 'VT323', monospace;
+    letter-spacing: 1px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    background: var(--bg-gradient), 
+                url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1000&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-blend-mode: overlay;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+/* Glassmorphism Card */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 20px;
+    padding: 3rem;
+    width: 100%;
+    max-width: 800px; /* Wider for registration form */
+    text-align: center;
+}
+
+.logo-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.glass-card h2 {
+    color: var(--text-dark);
+    margin-bottom: 0.2rem;
+    font-size: 1.5rem;
+}
+
+.subtitle {
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+}
+
+/* Form Grid Layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    text-align: left;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 0.5rem;
+}
+
+.input-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    font-size: 1.2rem;
+    pointer-events: none;
+}
+
+.input-group input, 
+.input-group select {
+    width: 100%;
+    padding: 14px 45px; /* Space for icons */
+    border: 1px solid transparent;
+    border-radius: 50px;
+    background: var(--white);
+    opacity: 0.8;
+    outline: none;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    color: var(--text-dark);
+    appearance: none; /* Remove default arrow for select */
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+/* Custom arrow for select */
+.input-group select {
+    cursor: pointer;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    opacity: 1;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
+}
+
+/* File Input Styling */
+.input-group.file-input-group input {
+    padding: 9px 45px;
+}
+
+/* Terms & Conditions */
+.terms-container {
+    margin: 1.5rem 0;
+    text-align: left;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+}
+
+.terms-label {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.terms-label a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Buttons & Links */
+.btn-register {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.35);
+}
+
+.btn-register:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(14, 165, 233, 0.4);
+}
+
+.login-link {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.login-link a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr; /* Stack inputs on mobile */
+    }
+    
+    .glass-card {
+        padding: 2rem;
+    }
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 1.5rem;
+    color: var(--text-dark);
+    cursor: pointer;
+    z-index: 10;
+    background: var(--glass-bg);
+    padding: 8px;
+    border-radius: 50%;
+    box-shadow: var(--glass-shadow);
+}
+
+/* --- Hogwarts Theme Effects --- */
+
+.sparkle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Gryffindor Embers */
+.sparkle.gryffindor {
+    background: #ff4500;
+    box-shadow: 0 0 10px #ff4500, 0 0 20px #ffd700;
+    animation: ember-rise 1.5s linear forwards;
+}
+@keyframes ember-rise {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), -100px) scale(0); opacity: 0; }
+}
+
+/* Slytherin Bubbles */
+.sparkle.slytherin {
+    background: rgba(46, 204, 113, 0.4);
+    border: 1px solid #2ecc71;
+    width: 8px; height: 8px;
+    animation: bubble-float 2s ease-in forwards;
+}
+@keyframes bubble-float {
+    0% { transform: translate(0, 0) scale(0.5); opacity: 0.8; }
+    100% { transform: translate(var(--tx), -80px) scale(1.2); opacity: 0; }
+}
+
+/* Ravenclaw Stars */
+.sparkle.ravenclaw {
+    background: #ffffff;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    animation: twinkle 1s ease-in-out forwards;
+    box-shadow: 0 0 10px #00bfff;
+}
+@keyframes twinkle {
+    0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0) rotate(180deg); opacity: 0; }
+}
+
+/* Hufflepuff Pollen */
+.sparkle.hufflepuff {
+    background: #ffd700;
+    box-shadow: 0 0 5px #ffd700;
+    animation: pollen-drift 2s ease-in-out forwards;
+}
+@keyframes pollen-drift {
+    0% { transform: translate(0, 0); opacity: 1; }
+    50% { transform: translate(var(--tx), 20px); opacity: 0.8; }
+    100% { transform: translate(calc(var(--tx) * -1), 50px); opacity: 0; }
+}
+
+body[class*="theme-"] .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--secondary-color);
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    color: var(--white);
+}
+
+body[class*="theme-"] .glass-card h2, 
+body[class*="theme-"] .glass-card p,
+body[class*="theme-"] .glass-card span {
+    color: var(--white);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+body[class*="theme-"] .btn-register {
+    border: 1px solid var(--secondary-color);
+    box-shadow: 0 0 15px var(--glow-color), inset 0 0 10px var(--primary-color);
+    letter-spacing: 1px;
+}
+
+body[class*="theme-"] .btn-register:hover {
+    box-shadow: 0 0 25px var(--glow-color), 0 0 10px var(--white);
+    transform: translateY(-2px);
+    border-color: var(--glow-color);
+}
+
+.house-toggles-container {
+    position: absolute;
+    top: 20px;
+    right: 70px;
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+    background: var(--glass-bg);
+    padding: 8px;
+    border-radius: 20px;
+    box-shadow: var(--glass-shadow);
+}
+
+.house-btn {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.5);
+    transition: transform 0.2s;
+}
+.house-btn:hover { transform: scale(1.2); }
+.house-btn.sorting-hat { 
+    background: #4a3b2a; 
+    color: #d3a625; 
+    display: flex; align-items: center; justify-content: center; 
+    font-weight: bold; border: 2px solid #d3a625;
+    animation: float 3s ease-in-out infinite;
+}
+.house-btn.gryffindor { background-color: #740001; }
+.house-btn.slytherin { background-color: #1a472a; }
+.house-btn.ravenclaw { background-color: #0e1a40; }
+.house-btn.hufflepuff { background-color: #ecb939; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* --- Hogwarts Theme Visibility Fixes --- */
+
+body[class*="theme-"] .terms-container,
+body[class*="theme-"] .login-link,
+body[class*="theme-"] .input-group i {
+    color: var(--white);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+}
+
+body[class*="theme-"] .login-link a,
+body[class*="theme-"] .terms-label a {
+    color: var(--secondary-color);
+    text-shadow: 0 0 8px var(--glow-color);
+    font-weight: 700;
+}
+
+/* House Buttons Glow in Hogwarts Mode */
+body[class*="theme-"] .house-btn {
+    box-shadow: 0 0 15px var(--glow-color);
+    border-color: var(--white);
+}
